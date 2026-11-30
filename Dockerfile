@@ -151,6 +151,7 @@ RUN \
     pulseaudio-utils \
     python3 \
     python3-gi \
+    python3-venv \
     qt5-gtk-platformtheme \
     qt6-gtk-platformtheme \
     rsync \
@@ -186,6 +187,11 @@ RUN \
     zip \
     zlib1g \
     zstd && \
+  echo "**** create venv ****" && \
+  python3 \
+    -m venv \
+    --system-site-packages \
+    /lsiopy && \
   echo "**** add icon ****" && \
   mkdir -p \
     /usr/share/selkies/www && \
