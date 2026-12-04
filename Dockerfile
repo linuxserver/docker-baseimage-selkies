@@ -1,116 +1,20 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/linuxserver/baseimage-alpine:3.24 AS frontend
-
-ARG SELKIES_RELEASE=2.2.1
-
-RUN \
-  echo "**** install build packages ****" && \
-  apk add \
-    cmake \
-    git \
-    nodejs \
-    npm
-
-RUN \
-  echo "**** ingest code ****" && \
-  git clone \
-    https://github.com/selkies-project/selkies.git \
-    /src && \
-  cd /src && \
-  git checkout -f ${SELKIES_RELEASE}
-
-COPY /patches /patches
-
-RUN \
-  echo "**** apply patches ****" && \
-  cd /src && \
-  git apply /patches/*.patch && \
-  echo "**** build shared core library ****" && \
-  cd /src/addons/selkies-web-core && \
-  npm install && \
-  npm run build && \
-  echo "**** build dashboard ****" && \
-  cd /src/addons/selkies-dashboard && \
-  npm install && \
-  npm run build && \
-  mkdir -p /buildout/selkies-dashboard && \
-  cp -ar dist/* /buildout/selkies-dashboard/
-
-FROM ghcr.io/linuxserver/baseimage-arch:latest AS interposers
-
-ARG SELKIES_RELEASE=2.2.1
-
-RUN \
-  echo "**** interposer build deps ****" && \
-  pacman -Sy --noconfirm --needed \
-    base-devel \
-    git \
-    lib32-gcc-libs \
-    lib32-glibc
-
-RUN \
-  echo "**** ingest selkies addons ****" && \
-  git clone \
-    https://github.com/selkies-project/selkies.git \
-    /src && \
-  cd /src && \
-  git checkout -f ${SELKIES_RELEASE} && \
-  mkdir -p /buildout/usr/lib /buildout/opt/lib && \
-  echo "**** build selkies input interposer ****" && \
-  cd /src/addons/input-interposer && \
-  gcc -shared -fPIC -ldl \
-    -o /buildout/usr/lib/selkies_input_interposer.so \
-    input_interposer.c && \
-  gcc -m32 -shared -fPIC -ldl \
-    -o /buildout/usr/lib/selkies_input_interposer_32.so \
-    input_interposer.c && \
-  echo "**** link legacy joystick interposer names ****" && \
-  ln -s \
-    selkies_input_interposer.so \
-    /buildout/usr/lib/selkies_joystick_interposer.so && \
-  ln -s \
-    selkies_input_interposer_32.so \
-    /buildout/usr/lib/selkies_joystick_interposer_32.so && \
-  echo "**** build selkies webcam interposer ****" && \
-  cd /src/addons/v4l2-interposer && \
-  gcc -shared -fPIC -ldl -pthread \
-    -o /buildout/usr/lib/selkies_v4l2_interposer.so \
-    v4l2_interposer.c && \
-  gcc -m32 -shared -fPIC -ldl -pthread \
-    -o /buildout/usr/lib/selkies_v4l2_interposer_32.so \
-    v4l2_interposer.c && \
-  echo "**** build selkies fake udev ****" && \
-  cd /src/addons/fake-udev && \
-  make && \
-  mv \
-    libudev.so.1.0.0-fake \
-    /buildout/opt/lib/libudev.so.1.0.0-fake && \
-  make clean && \
-  make CC="gcc -m32" && \
-  mv \
-    libudev.so.1.0.0-fake \
-    /buildout/opt/lib/libudev.so.1.0.0-fake_32
-
-# Runtime stage
 FROM ghcr.io/linuxserver/baseimage-arch:latest
 
 # set version label
 ARG BUILD_DATE
 ARG VERSION
-ARG SELKIES_RELEASE=2.2.1
-ARG PIXELFLUX_RELEASE=2.2.3
-ARG PCMFLUX_RELEASE=2.2.1
+ARG SELKIES_RELEASE=2.3.0
 LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DATE}"
 LABEL maintainer="thelamer"
 
 # env
 ENV DISPLAY=:1 \
-    PERL5LIB=/usr/local/bin \
     HOME=/config \
     START_DOCKER=true \
-    PULSE_RUNTIME_PATH=/defaults \
     SELKIES_INTERPOSER=/usr/lib/selkies_input_interposer.so \
     SELKIES_WEBCAM_INTERPOSER=/usr/lib/selkies_v4l2_interposer.so \
+    FAKE_UDEV_LIB=/opt/lib/libudev.so.1.0.0-fake \
     NVIDIA_DRIVER_CAPABILITIES=all \
     DISABLE_DRI3=false \
     LC_ALL=en_US.UTF-8 \
@@ -118,7 +22,10 @@ ENV DISPLAY=:1 \
     SELKIES_ENABLE_BASIC_AUTH=false \
     SELKIES_VIDEO_STREAMING_MODE=false \
     SELKIES_ALLOWED_ORIGINS="*" \
+    SELKIES_APP_LOGS=false \
+    SELKIES_QUARANTINE_XDG=off \
     SELKIES_RATE_CONTROL_MODE="crf,cbr" \
+    QT_QPA_PLATFORMTHEME=gtk3 \
     SHELL=/bin/bash \
     __GL_SYNC_TO_VBLANK=0 \
     TITLE=Selkies
@@ -130,17 +37,15 @@ RUN \
     /etc/pacman.conf && \
   echo "**** install deps ****" && \
   pacman -Sy --noconfirm --needed \
+    alsa-lib \
     at-spi2-core \
-    base-devel \
     bash \
+    bash-completion \
+    breeze-cursors \
+    breeze-icons \
     ca-certificates \
-    cmake \
     cups \
-    cups-filters \
     dbus \
-    docker \
-    docker-compose \
-    dunst \
     egl-gbm \
     egl-wayland \
     egl-x11 \
@@ -148,25 +53,42 @@ RUN \
     foot \
     freetype2 \
     fuse-overlayfs \
+    gcc-libs \
+    giflib \
     git \
+    glib-networking \
     glib2 \
-    glibc \
+    glu \
     gnutls \
-    gobject-introspection \
+    gobject-introspection-runtime \
+    gtk-update-icon-cache \
     gtk3 \
-    inetutils \
+    gvfs \
+    htop \
     intel-media-driver \
+    iproute2 \
+    iptables \
+    iputils \
+    jq \
     kbd \
-    labwc \
+    less \
+    libarchive \
+    libdecor \
     libev \
     libfontenc \
     libgcrypt \
+    libglvnd \
     libjpeg-turbo \
     libnotify \
+    libpulse \
+    libsamplerate \
     libtasn1 \
+    libtiff \
+    libva \
     libva-intel-driver \
     libva-mesa-driver \
     libva-utils \
+    libwebp \
     libx11 \
     libxau \
     libxcb \
@@ -180,15 +102,14 @@ RUN \
     libxkbcommon \
     libxkbcommon-x11 \
     libxshmfence \
+    libxss \
     libxtst \
-    linux-headers \
     mesa \
-    nginx \
     noto-fonts \
     noto-fonts-cjk \
     noto-fonts-emoji \
     nss \
-    openbox \
+    openjpeg2 \
     openssh \
     openssl \
     opus \
@@ -197,93 +118,60 @@ RUN \
     pciutils \
     procps-ng \
     psmisc \
-    pulseaudio \
     python \
     python-gobject \
+    qt5-base \
+    qt6-base \
+    rsync \
     shadow \
+    speexdsp \
     sudo \
     tar \
+    tree \
+    unzip \
     util-linux \
+    vim \
     vulkan-icd-loader \
     vulkan-intel \
     vulkan-radeon \
     vulkan-tools \
     wayland \
+    wget \
+    which \
     wl-clipboard \
-    wlr-randr \
     x264 \
+    xcb-util-cursor \
     xcb-util-image \
     xcb-util-keysyms \
+    xcb-util-renderutil \
+    xcb-util-wm \
     xclip \
-    xcursor-themes \
     xdg-utils \
     xdotool \
-    xf86-video-amdgpu \
-    xf86-video-ati \
-    xf86-video-intel \
-    xf86-video-nouveau \
-    xf86-video-qxl \
+    xfce4-terminal \
     xfconf \
     xkeyboard-config \
-    xorg-fonts-100dpi \
-    xorg-fonts-75dpi \
     xorg-fonts-misc \
-    xorg-font-util \
-    xorg-server \
-    xorg-server-xvfb \
-    xorg-xwayland \
+    xorg-setxkbmap \
     xorg-xauth \
+    xorg-xkbcomp \
+    xorg-xprop \
     xorg-xrandr \
     xorg-xrdb \
     xorg-xset \
+    xorg-xwininfo \
     xsel \
-    xsettingsd \
     xterm \
+    zip \
     zlib \
     zstd && \
   pacman -Sy --noconfirm \
-    glib2 \
-    glibc \
-    glibc-locales \
-    libsecret && \
-  echo "**** user perms ****" && \
-  echo "abc:abc" | chpasswd && \
-  usermod -s /bin/bash abc && \
-  echo 'abc ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/abc && \
-  echo "allowed_users=anybody" > /etc/X11/Xwrapper.config && \
-  echo "**** aur installs ****" && \
-  cd /tmp && \
-  git clone https://aur.archlinux.org/nginx-mod-fancyindex.git && \
-  chown -R abc:abc nginx-mod-fancyindex && \
-  cd nginx-mod-fancyindex && \
-  sudo -u abc makepkg -sAci --skipinteg --noconfirm --needed && \
-  cd .. && \
-  git clone https://aur.archlinux.org/st.git && \
-  chown -R abc:abc st && \
-  cd st && \
-  sudo -u abc makepkg -sAci --skipinteg --noconfirm --needed && \
-  echo "**** install selkies ****" && \
+    glibc && \
+  echo "**** create venv ****" && \
   python3 \
     -m venv \
     --system-site-packages \
     /lsiopy && \
-  pip install \
-    https://github.com/selkies-project/pixelflux/releases/download/${PIXELFLUX_RELEASE}/pixelflux-${PIXELFLUX_RELEASE}-cp314-cp314-manylinux_2_28_x86_64.whl \
-    https://github.com/selkies-project/pcmflux/releases/download/${PCMFLUX_RELEASE}/pcmflux-${PCMFLUX_RELEASE}-cp314-cp314-manylinux_2_28_x86_64.whl \
-    https://github.com/selkies-project/selkies/releases/download/${SELKIES_RELEASE}/selkies-${SELKIES_RELEASE#v}-py3-none-any.whl && \
-  pip install setuptools && \
-  chmod 755 /usr/bin/cupsd && \
-  echo "**** install pelorus ****" && \
-  mkdir -p /tmp/pelorus && \
-  PELORUS_RELEASE=$(curl -sX GET "https://api.github.com/repos/linuxserver/pelorus/releases/latest" \
-    | jq -r '.tag_name') && \
-  curl -o \
-    /tmp/pelorus.tar.gz -L \
-    "https://github.com/linuxserver/pelorus/archive/${PELORUS_RELEASE}.tar.gz" && \
-  tar xf \
-    /tmp/pelorus.tar.gz -C \
-    /tmp/pelorus/ --strip-components=1 && \
-  pip install /tmp/pelorus && \
   echo "**** add icon ****" && \
   mkdir -p \
     /usr/share/selkies/www && \
@@ -293,16 +181,31 @@ RUN \
   curl -o \
     /usr/share/selkies/www/favicon.ico \
     https://raw.githubusercontent.com/linuxserver/docker-templates/refs/heads/master/linuxserver.io/img/selkies-icon.ico && \
-  echo "**** openbox tweaks ****" && \
-  sed -i \
-    -e 's/NLIMC/NLMC/g' \
-    -e 's|</applications>|  <application class="*"><maximized>yes</maximized></application>\n</applications>|' \
-    -e 's|</keyboard>|  <keybind key="C-S-d"><action name="ToggleDecorations"/></keybind>\n</keyboard>|' \
-    -e 's|<number>4</number>|<number>1</number>|' \
-    /etc/xdg/openbox/rc.xml && \
-  sed -i \
-    's/--startup/--replace --startup/g' \
-    /usr/bin/openbox-session && \
+  echo "**** wallpaper ****" && \
+  mkdir -p \
+    /usr/share/wallpapers/Next/contents/images \
+    /usr/share/wallpapers/Next/contents/images_dark && \
+  curl -fsSL -o \
+    /usr/share/wallpapers/Next/metadata.json \
+    https://raw.githubusercontent.com/KDE/breeze/master/wallpapers/Next/metadata.json && \
+  curl -fsSL -o \
+    /usr/share/wallpapers/Next/contents/images/5120x2880.png \
+    https://raw.githubusercontent.com/KDE/breeze/master/wallpapers/Next/contents/images/5120x2880.png && \
+  curl -fsSL -o \
+    /usr/share/wallpapers/Next/contents/images_dark/5120x2880.png \
+    https://raw.githubusercontent.com/KDE/breeze/master/wallpapers/Next/contents/images_dark/5120x2880.png && \
+  echo "**** titlebar buttons for client-side decorations ****" && \
+  printf "[org.gnome.desktop.wm.preferences]\nbutton-layout=':minimize,maximize,close'\n" \
+    > /usr/share/glib-2.0/schemas/selkies-decoration.gschema.override && \
+  glib-compile-schemas /usr/share/glib-2.0/schemas/ && \
+  echo "**** default icon theme ****" && \
+  mkdir -p /etc/gtk-3.0 && \
+  printf "[Settings]\ngtk-icon-theme-name = breeze\n" \
+    > /etc/gtk-3.0/settings.ini && \
+  echo "**** user perms ****" && \
+  echo "abc:abc" | chpasswd && \
+  usermod -s /bin/bash abc && \
+  echo 'abc ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/abc && \
   echo "**** proot-apps ****" && \
   mkdir /proot-apps/ && \
   PAPPS_RELEASE=$(curl -sX GET "https://api.github.com/repos/linuxserver/proot-apps/releases/latest" \
@@ -310,20 +213,11 @@ RUN \
   curl -L https://github.com/linuxserver/proot-apps/releases/download/${PAPPS_RELEASE}/proot-apps-x86_64.tar.gz \
     | tar -xzf - -C /proot-apps/ && \
   echo "${PAPPS_RELEASE}" > /proot-apps/pversion && \
-  echo "**** selkies-desktop ****" && \
-  DESKTOP_RELEASE=$(curl -sX GET "https://api.github.com/repos/selkies-project/selkies-desktop/releases/latest" \
-    | jq -r '.tag_name') && \
-  curl -fo \
-    /usr/bin/selkies-desktop -L \
-    "https://github.com/selkies-project/selkies-desktop/releases/download/${DESKTOP_RELEASE}/selkies-desktop-x86_64" && \
-  chmod 755 /usr/bin/selkies-desktop && \
-  echo "${DESKTOP_RELEASE}" > /usr/share/selkies/desktop-version && \
   echo "**** steam icon ****" && \
   mkdir -p /usr/share/icons/hicolor/192x192/apps && \
   curl -o \
     /usr/share/icons/hicolor/192x192/apps/steam.png -L \
     "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/steam-logo.png" && \
-  chmod 755 /usr/bin/cupsd && \
   echo "**** dind support ****" && \
   groupadd -r dockremap && \
   useradd -r -g dockremap dockremap && \
@@ -333,21 +227,71 @@ RUN \
   /usr/local/bin/dind -L \
     https://raw.githubusercontent.com/moby/moby/master/hack/dind && \
   chmod +x /usr/local/bin/dind && \
+  groupadd -f docker && \
   usermod -aG docker abc && \
-  echo "**** configure nginx ****" && \
-  sed -i '$d' /etc/nginx/nginx.conf && \
-  echo "include /etc/nginx/conf.d/*;}" >> /etc/nginx/nginx.conf && \
-  mkdir -p /etc/nginx/conf.d && \
-  echo "load_module /usr/lib/nginx/modules/ngx_http_fancyindex_module.so;" > \
-    /etc/nginx/modules.d/fancy.conf && \
-  echo "**** theme ****" && \
-  curl -s https://raw.githubusercontent.com/thelamer/lang-stash/master/theme.tar.gz \
-    | tar xzvf - -C /usr/share/themes/Clearlooks/openbox-3/ && \
+  echo "**** install the selkies bundle ****" && \
+  BUNDLE_PATTERN='^selkies-.+-x86_64-linux-gnu[.]tar[.]gz$' && \
+  if [ -z "${SELKIES_RELEASE}" ]; then \
+    SELKIES_RELEASE=$(curl -sX GET "https://api.github.com/repos/selkies-project/selkies/releases/latest" \
+      | jq -r '.tag_name'); \
+  fi && \
+  BUNDLE=$(curl -sX GET "https://api.github.com/repos/selkies-project/selkies/releases/tags/${SELKIES_RELEASE}" \
+    | jq -r --arg pattern "${BUNDLE_PATTERN}" '.assets[] | select(.name | test($pattern)) | .name') && \
+  if [ -z "${BUNDLE}" ] || [ "${BUNDLE}" = "null" ]; then \
+    echo "no x86_64 selkies bundle in release ${SELKIES_RELEASE}" && \
+    exit 1; \
+  fi && \
+  echo "selkies ${SELKIES_RELEASE}: ${BUNDLE}" && \
+  mkdir -p /tmp/selkies && \
+  curl -fsSL -o "/tmp/selkies/${BUNDLE}" \
+    "https://github.com/selkies-project/selkies/releases/download/${SELKIES_RELEASE}/${BUNDLE}" && \
+  tar -xzf "/tmp/selkies/${BUNDLE}" -C /opt && \
+  echo "**** web client on disk for external hosts ****" && \
+  SOURCE="${BUNDLE%-*-linux-gnu.tar.gz}.tar.gz" && \
+  curl -fsSL -o "/tmp/selkies/${SOURCE}" \
+    "https://github.com/selkies-project/selkies/releases/download/${SELKIES_RELEASE}/${SOURCE}" && \
+  mkdir -p /usr/share/selkies/web && \
+  tar -xzf "/tmp/selkies/${SOURCE}" \
+    -C /usr/share/selkies/web \
+    --no-same-owner \
+    --strip-components=3 \
+    --wildcards '*/dist/web/*' && \
+  test -f /usr/share/selkies/web/index.html && \
+  echo "**** link the selkies bundle ****" && \
+  mv /opt/selkies-*-linux-gnu /opt/selkies && \
+  ln -s \
+    /opt/selkies/bin/selkies \
+    /usr/bin/selkies && \
+  ln -s \
+    /opt/selkies/bin/selkies-desktop \
+    /usr/bin/selkies-desktop && \
+  mkdir -p /opt/lib && \
+  cp \
+    /opt/selkies/lib/selkies/preload/selkies_input_interposer.so \
+    /usr/lib/selkies_input_interposer.so && \
+  cp \
+    /opt/selkies/lib/selkies/preload/selkies_v4l2_interposer.so \
+    /usr/lib/selkies_v4l2_interposer.so && \
+  ln -s \
+    selkies_input_interposer.so \
+    /usr/lib/selkies_joystick_interposer.so && \
+  cp \
+    /opt/selkies/lib/selkies/preload/libudev.so.1.0.0-fake \
+    /opt/lib/libudev.so.1.0.0-fake && \
+  cp \
+    /opt/selkies/lib/selkies/preload/selkies_input_interposer_32.so \
+    /usr/lib/selkies_input_interposer_32.so && \
+  cp \
+    /opt/selkies/lib/selkies/preload/selkies_v4l2_interposer_32.so \
+    /usr/lib/selkies_v4l2_interposer_32.so && \
+  ln -s \
+    selkies_input_interposer_32.so \
+    /usr/lib/selkies_joystick_interposer_32.so && \
+  cp \
+    /opt/selkies/lib/selkies/preload/libudev.so.1.0.0-fake_32 \
+    /opt/lib/libudev.so.1.0.0-fake_32 && \
+  selkies --version && \
   echo "**** cleanup ****" && \
-  pacman -Rn --noconfirm linux-headers && \
-  pacman -Rsn --noconfirm \
-    git \
-    $(pacman -Qdtq) && \
   rm -rf \
     /config/.cache \
     /tmp/* \
@@ -356,11 +300,6 @@ RUN \
 
 # add local files
 COPY /root /
-COPY --from=frontend /buildout /usr/share/selkies
-COPY --from=interposers /buildout /
-COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-arch-xvfb / /
-COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-arch-wtype / /
-COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-arch-labwc / /
 
 # ports and volumes
 EXPOSE 3000 3001
