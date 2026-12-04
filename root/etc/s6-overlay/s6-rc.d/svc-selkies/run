@@ -1,124 +1,44 @@
 #!/usr/bin/with-contenv bash
 
-export XCURSOR_THEME=breeze_cursors
-
-# Default sink setup
-if [ ! -f '/dev/shm/audio.lock' ]; then
-  until [ -f /defaults/pid ]; do
-    sleep .5
+# interposers are for session apps, keep them out of the server and drop by value
+if [[ -n "${LD_PRELOAD}" ]]; then
+  KEPT_PRELOAD=""
+  IFS=':' read -ra PRELOADS <<< "${LD_PRELOAD}"
+  for preload in "${PRELOADS[@]}"; do
+    case "${preload}" in
+      ""|"${SELKIES_INTERPOSER}"|"${SELKIES_WEBCAM_INTERPOSER}"|"${FAKE_UDEV_LIB}"|/opt/lib/libudev.so.1.0.0-fake) ;;
+      *) KEPT_PRELOAD="${KEPT_PRELOAD:+${KEPT_PRELOAD}:}${preload}" ;;
+    esac
   done
-  for _ in $(seq 1 10); do
-    if s6-setuidgid abc with-contenv pactl info > /dev/null 2>&1; then
-      break
-    fi
-    sleep .5
-  done
-  if s6-setuidgid abc with-contenv pactl \
-    load-module module-null-sink \
-    sink_name="output" \
-    sink_properties=device.description="output" && \
-    s6-setuidgid abc with-contenv pactl \
-      load-module module-null-sink \
-      sink_name="input" \
-      sink_properties=device.description="input"; then
-    touch /dev/shm/audio.lock
+  if [[ -n "${KEPT_PRELOAD}" ]]; then
+    export LD_PRELOAD="${KEPT_PRELOAD}"
   else
-    echo "[svc-selkies] pulseaudio not ready or sink creation failed, starting without audio sinks"
+    unset LD_PRELOAD
   fi
 fi
 
-# Setup dev mode if defined
-if [ ! -z ${DEV_MODE+x} ]; then
-  # Dev deps
-  apk add nodejs npm
-  npm install -g nodemon
-  rm -Rf $HOME/.npm
-  if [[ "${DEV_MODE}" == "pixelflux" ]]; then
-    # Dev deps
-    apk add --no-cache \
-      build-base \
-      cargo \
-      clang \
-      clang20-libclang \
-      cmake \
-      curl \
-      dav1d-dev \
-      eudev-dev \
-      g++ \
-      gcc \
-      git \
-      libde265-dev \
-      libdrm-dev \
-      libinput-dev \
-      libvpx-dev \
-      libxkbcommon-dev \
-      make \
-      mesa-dev \
-      musl-dev \
-      nasm \
-      pixman-dev \
-      py3-pip \
-      py3-setuptools \
-      py3-setuptools-rust \
-      py3-wheel \
-      python3-dev \
-      rust \
-      svt-av1-dev \
-      wayland-dev \
-      x264-dev \
-      x265-dev
-    # Run backend watcher
-    chown -R abc:abc /lsiopy
-    cd /config/src
-    s6-setuidgid abc \
-      nodemon \
-      --watch . \
-      --ext py,cpp,h,c,rs,toml \
-      --ignore "pixelflux_wayland/target/" \
-      --ignore "build/" \
-      --ignore "*.egg-info/" \
-      --ignore "__pycache__/" \
-      --exec "pip uninstall -y pixelflux || true && pip install . --break-system-packages && (killall labwc || true) && (killall selkies-desktop || true) && cd /tmp && python3 -m selkies --addr='localhost' --debug='true'"
-  else
-    # Frontend setup
-    if [[ "${DEV_MODE}" == "core" ]]; then
-      # Core just runs from directory
-      cd $HOME/src/addons/selkies-web-core
-      s6-setuidgid abc npm install
-      s6-setuidgid abc npm run serve &
-    else
-      # Build core
-      cd $HOME/src/addons/selkies-web-core
-      s6-setuidgid abc npm install
-      s6-setuidgid abc npm run build
-      s6-setuidgid abc cp dist/selkies-core.js ../${DEV_MODE}/src/
-      s6-setuidgid abc nodemon \
-        --watch . \
-        --ext js,html \
-        --ignore dist/ \
-        --ignore node_modules/ \
-        --exec "npm run build && cp dist/selkies-core.js ../${DEV_MODE}/src/" &
-      # Copy touch gamepad
-      s6-setuidgid abc cp ../universal-touch-gamepad/universalTouchGamepad.js ../${DEV_MODE}/src/
-      s6-setuidgid abc nodemon \
-        --watch ../universal-touch-gamepad/universalTouchGamepad.js \
-        --exec "cp ../universal-touch-gamepad/universalTouchGamepad.js ../${DEV_MODE}/src/" &
-      # Copy themes
-      s6-setuidgid abc cp -a nginx ../${DEV_MODE}/
-      # Run passed frontend
-      cd $HOME/src/addons/${DEV_MODE}
-      s6-setuidgid abc npm install
-      s6-setuidgid abc npm run serve &
-    fi
-    # Run backend
-    cd $HOME/src/src
-    s6-setuidgid abc \
-      nodemon -V --ext py --watch . --exec \
-        "killall labwc || true; killall selkies-desktop || true; python3 -m selkies --addr='localhost' --debug='true'"
-  fi
+# listen and auth flags
+LISTEN="--public"
+if [ -n "${SELKIES_ADDR}" ]; then
+  # selkies reads SELKIES_ADDR
+  LISTEN=""
+elif [ -n "${DISABLE_IPV6}" ]; then
+  LISTEN="--addr=0.0.0.0"
+fi
+AUTH=""
+if [ -n "${PASSWORD}" ]; then
+  AUTH="--enable-basic-auth=true"
 fi
 
 # Start Selkies
 exec s6-setuidgid abc \
-  selkies \
-    --addr="localhost"
+  selkies session \
+    --runtime-dir="${XDG_RUNTIME_DIR}" \
+    --session="bash /defaults/startwm.sh" \
+    --wayland-session="bash /defaults/startwm_wayland.sh" \
+    ${LISTEN} \
+    ${AUTH} \
+    --port="${CUSTOM_PORT:-3000}" \
+    --https-port="${CUSTOM_HTTPS_PORT:-3001}" \
+    --https-cert=/config/ssl/cert.pem \
+    --https-key=/config/ssl/cert.key

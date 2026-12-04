@@ -45,7 +45,8 @@ if [ "$(uname -m)" = "x86_64" ] \
 fi
 
 # detect Intel i965 driver requirement for older GPUs (10th gen and lower)
-if [ "$(uname -m)" = "x86_64" ]; then
+if [ "$(uname -m)" = "x86_64" ] \
+  && ! which nvidia-smi > /dev/null 2>&1; then
   ENCODING_DEVICE="${DRI_NODE:-}"
   if [ -z "${ENCODING_DEVICE}" ] && [[ "${AUTO_GPU,,}" == "true" ]]; then
     ENCODING_DEVICE=$(ls /dev/dri/renderD* 2>/dev/null | head -n1)
@@ -56,4 +57,10 @@ if [ "$(uname -m)" = "x86_64" ]; then
       printf "i965" > /run/s6/container_environment/LIBVA_DRIVER_NAME
     fi
   fi
+fi
+
+# no auto gpu on x11 if dri3 is disabled
+if [[ "${DISABLE_DRI3,,}" == "true" ]] && [[ "${PIXELFLUX_WAYLAND,,}" != "true" ]] \
+  && [ -z ${SELKIES_AUTO_GPU+x} ]; then
+  printf "false" > /run/s6/container_environment/SELKIES_AUTO_GPU
 fi
