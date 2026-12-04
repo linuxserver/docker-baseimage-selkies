@@ -10,7 +10,7 @@ The purpose of these images is to provide a full featured web native Linux deskt
 
 Full documentation for the Selkies platform lives at [docs.linuxserver.io/selkies](https://docs.linuxserver.io/selkies/).
 
-These images bundle [Selkies](https://github.com/selkies-project/selkies) (the streaming server and web client), [pixelflux](https://github.com/linuxserver/pixelflux/) (video capture, encoding and the Wayland compositor), [pcmflux](https://github.com/linuxserver/pcmflux) (Opus audio), [NGINX](https://www.nginx.com/), [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/), [Docker](https://www.docker.com/) and [labwc](https://labwc.github.io/). Each piece is described in the [Components](https://docs.linuxserver.io/selkies/components/) section of the docs.
+These images are built on the [Selkies](https://github.com/selkies-project/selkies) release bundle, one self contained install that carries the streaming server with its web client compiled in, the Selkies window manager and desktop shell, pixelflux (video capture, encoding and the Wayland compositor), pcmflux (Opus audio), Xvfb, Xwayland, [PulseAudio](https://www.freedesktop.org/wiki/Software/PulseAudio/) and CUPS. Selkies serves the web client and API itself, there is no web server in front of it. [Docker](https://www.docker.com/) is fetched on demand, see Docker in Docker below. Each piece is described in the [Components](https://docs.linuxserver.io/selkies/components/) section of the docs.
 
 # Quick start
 
@@ -61,7 +61,7 @@ All base images are built for x86_64 and aarch64 platforms.
 
 # Building images
 
-Included in these base images is [labwc](https://labwc.github.io/) (or [Openbox](http://openbox.org/) in X11 fallback mode) and the init logic needed to launch a single application. The bare minimum needed to create an application container is a Dockerfile:
+Included in these base images is the Selkies window manager, which places, frames and focuses windows on both the Wayland and X11 backends (no labwc or Openbox is installed), and the init logic needed to launch a single application. The bare minimum needed to create an application container is a Dockerfile:
 
 ```
 FROM ghcr.io/linuxserver/baseimage-selkies:debiantrixie
@@ -71,45 +71,11 @@ COPY /root /
 
 and a `root/defaults/autostart_wayland` file containing the command to run, in this case `firefox-esr`. Build it, run it with the quick start command above and Firefox is streaming in the browser.
 
-Right click menus, full desktop environments via `startwm.sh`, hardening and kiosk builds, testing and multi arch CI are all covered in [Building Custom Images](https://docs.linuxserver.io/selkies/developer-guide/building-images/), with [Baseimage Internals](https://docs.linuxserver.io/selkies/developer-guide/baseimage-internals/) describing the init chain, services and nginx layout, and [Customizing Containers](https://docs.linuxserver.io/selkies/developer-guide/customization/) covering the runtime hooks available without rebuilding. Examples of full desktop images can be found in our [Webtop repository](https://github.com/linuxserver/docker-webtop).
+The window manager carries a built in right click menu listing the installed applications, an image's openbox format `menu.xml` adds its entries above the built in ones. Full desktop environments via `startwm.sh`, hardening and kiosk builds, testing and multi arch CI are all covered in [Building Custom Images](https://docs.linuxserver.io/selkies/developer-guide/building-images/), with [Baseimage Internals](https://docs.linuxserver.io/selkies/developer-guide/baseimage-internals/) describing the init chain and services, and [Customizing Containers](https://docs.linuxserver.io/selkies/developer-guide/customization/) covering the runtime hooks available without rebuilding. Examples of full desktop images can be found in our [Webtop repository](https://github.com/linuxserver/docker-webtop).
 
 # Docker in Docker (DinD)
 
-These base images include an installation of Docker. Mount `-v /var/run/docker.sock:/var/run/docker.sock` to manage the host Docker installation from inside the session, or pass `--privileged` to start an isolated in container Docker daemon (set `-e START_DOCKER=false` to keep privilege without the daemon). Details and the performance notes are in the [Docker in Docker](https://docs.linuxserver.io/selkies/user-guide/installation/#docker-in-docker) section of the installation docs.
-
-# Development
-
-This container and any downstream images can also be used as a rapid development environment for the Selkies Project. Simply clone the upstream repo and run the container as shown:
-
-```
-git clone https://github.com/selkies-project/selkies.git
-cd selkies
-docker run --rm -it \
-  --shm-size=1gb \
-  -e DEV_MODE=selkies-dashboard \
-  -e PUID=1000 \
-  -e PGID=1000 \
-  -v $(pwd):/config/src \
-  -p 3001:3001 ghcr.io/linuxserver/webtop:ubuntu-kde bash
-```
-
-The application will be restarted on code changes to the src directory you mounted in and provide feedback for debugging. The web side runs through Vite with hot module reload and is served at the root path of the container. `DEV_MODE` accepts the name of any dashboard directory under `addons/` in the Selkies repo, `core` to watch and rebuild `selkies-web-core` (the streaming engine itself), or `pixelflux` as shown below.
-
-To run a pixelflux rapid development environment:
-
-```
-git clone https://github.com/linuxserver/pixelflux.git
-cd pixelflux
-docker run --rm -it \
-  --shm-size=1gb \
-  -e DEV_MODE=pixelflux \
-  -e PUID=1000 \
-  -e PGID=1000 \
-  -v $(pwd):/config/src \
-  -p 3001:3001 ghcr.io/linuxserver/webtop:ubuntu-kde bash
-```
-
-The container builds the mounted source, all Rust build dependencies are present in the image, and runs the session against your working copy so a compositor or encoder change is one container restart away from being on screen. More on the workflow and a map of the repositories involved is in [Development Environment](https://docs.linuxserver.io/selkies/developer-guide/development/).
+These base images support Docker without shipping it in the image. Mount `-v /var/run/docker.sock:/var/run/docker.sock` to manage the host Docker installation from inside the session, or pass `--privileged` to start an isolated in container Docker daemon, the static Docker release along with the buildx and compose plugins is downloaded on first start (pin a version with `-e DOCKER_VERSION=`, set `-e START_DOCKER=false` to keep privilege without the daemon). Details and the performance notes are in the [Docker in Docker](https://docs.linuxserver.io/selkies/user-guide/installation/#docker-in-docker) section of the installation docs.
 
 The following line is only in this repo for loop testing:
 - { date: "01.01.50:", desc: "I am the release message for this internal repo." }
