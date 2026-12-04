@@ -50,7 +50,7 @@ egl-gbm                                        1.1.4-1                     alpm
 egl-wayland                                    4:1.1.24-1                  alpm                           
 egl-x11                                        1.0.6-1                     alpm                           
 eglexternalplatform                            1.2.1-1                     alpm                           
-expat                                          2.10.0-1                    alpm                           
+expat                                          2.11.0-1                    alpm                           
 fcft                                           3.3.3-1                     alpm                           
 file                                           5.48-1                      alpm                           
 filesystem                                     2025.10.12-1                alpm                           
@@ -148,7 +148,7 @@ libbpf                                         1.8.0-1                     alpm
 libbsd                                         0.12.2-2                    alpm                           
 libbytesize                                    2.12-3                      alpm                           
 libcap                                         2.78-1                      alpm                           
-libcap-ng                                      0.9.6-1                     alpm                           
+libcap-ng                                      1.0-1                       alpm                           
 libcdio                                        2.4.0-1                     alpm                           
 libcdio-paranoia                               10.2+2.0.2-3                alpm                           
 libcloudproviders                              0.4.2-1                     alpm                           
@@ -168,7 +168,7 @@ libev                                          4.33-5                      alpm
 libevdev                                       1.14.0-1                    alpm                           
 libevent                                       2.1.13-3                    alpm                           
 libexif                                        0.6.26-1                    alpm                           
-libffi                                         3.8.1-1                     alpm                           
+libffi                                         3.8.2-1                     alpm                           
 libfontenc                                     1.1.10-1                    alpm                           
 libgcc                                         16.2.1+r23+gd564253eb6c8-1  alpm                           
 libgcrypt                                      1.12.4-1                    alpm                           
@@ -231,7 +231,7 @@ libtiff                                        4.7.2-2                     alpm
 libtirpc                                       1.3.8-1                     alpm                           
 libtsan                                        16.2.1+r23+gd564253eb6c8-1  alpm                           
 libubsan                                       16.2.1+r23+gd564253eb6c8-1  alpm                           
-libunistring                                   1.4.2-1                     alpm                           
+libunistring                                   1.5-1                       alpm                           
 libunwind                                      1.8.3-1                     alpm                           
 liburing                                       2.15-1                      alpm                           
 libusb                                         1.0.30-1                    alpm                           
