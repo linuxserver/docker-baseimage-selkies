@@ -5,7 +5,7 @@ apt-transport-https             3.3.6+kali1                            deb
 apt-utils                       3.3.6+kali1                            deb       
 at-spi2-common                  2.62.2-1                               deb       
 at-spi2-core                    2.62.2-1                               deb       
-base-files                      1:2026.3.1                             deb       
+base-files                      1:2026.4.0                             deb       
 base-passwd                     3.6.8                                  deb       
 bash                            5.3-4+b1                               deb       
 bash-completion                 1:2.16.0-8                             deb       
@@ -24,8 +24,8 @@ cpp                             4:16.2.0-1                             deb
 cpp-16                          16.2.0-5                               deb       
 cpp-16-x86-64-linux-gnu         16.2.0-5                               deb       
 cpp-x86-64-linux-gnu            4:16.2.0-1                             deb       
-cron                            3.0pl1-213                             deb       
-cron-daemon-common              3.0pl1-213                             deb       
+cron                            3.0pl1-214                             deb       
+cron-daemon-common              3.0pl1-214                             deb       
 cryptography                    49.0.0                                 python    
 cups-client                     2.4.20-3                               deb       
 cups-common                     2.4.20-3                               deb       
@@ -149,7 +149,7 @@ libblockdev-utils3              3.6.0-2                                deb
 libblockdev3                    3.6.0-2                                deb       
 libbluray4                      1:1.5.0-3                              deb       
 libbpf1                         1:1.8.0-1                              deb       
-libbrotli1                      1.2.0-4.1                              deb       
+libbrotli1                      1.2.1-1                                deb       
 libbsd0                         0.12.2-3                               deb       
 libbytesize-common              2.12-3                                 deb       
 libbytesize1                    2.12-3                                 deb       
@@ -242,7 +242,7 @@ libgomp1                        16.2.0-5                               deb
 libgpg-error0                   1.61-5                                 deb       
 libgpgme45                      2.3.1-1                                deb       
 libgraphite2-3                  1.3.15-3                               deb       
-libgssapi-krb5-2                1.22.1-3                               deb       
+libgssapi-krb5-2                1.22.3-1                               deb       
 libgstreamer1.0-0               1.28.9-1                               deb       
 libgtk-3-0t64                   3.24.52-3                              deb       
 libgtk-3-common                 3.24.52-3                              deb       
@@ -270,11 +270,11 @@ libjpeg62-turbo                 1:3.1.3-4                              deb
 libjq1                          1.8.2-1                                deb       
 libjson-c5                      0.19+ds-1                              deb       
 libjxl0.13                      0.13.0-1                               deb       
-libk5crypto3                    1.22.1-3                               deb       
+libk5crypto3                    1.22.3-1                               deb       
 libkeyutils1                    1.6.3-6+b2                             deb       
 libkmod2                        34.2-2kali1                            deb       
-libkrb5-3                       1.22.1-3                               deb       
-libkrb5support0                 1.22.1-3                               deb       
+libkrb5-3                       1.22.3-1                               deb       
+libkrb5support0                 1.22.3-1                               deb       
 libksba8                        1.8.1-1                                deb       
 liblcms2-2                      2.19.1-1                               deb       
 libldap2                        2.6.14+dfsg-2+b1                       deb       
@@ -491,7 +491,7 @@ libz3-4                         4.13.3-1.1                             deb
 libzstd1                        1.5.7+dfsg-4                           deb       
 locales                         2.43-7                                 deb       
 login                           1:4.16.0-2+really2.42.4-1              deb       
-login.defs                      1:4.20.3-1                             deb       
+login.defs                      1:4.20.4-1                             deb       
 lsb-release                     12.1-2                                 deb       
 lsof                            4.99.4+dfsg-2                          deb       
 man-db                          2.13.3-1                               deb       
@@ -513,7 +513,7 @@ openssl                         3.6.5-1                                deb
 openssl-provider-legacy         3.6.5-1                                deb       
 packagekit                      1.4.1-1                                deb       
 parted                          3.8-2                                  deb       
-passwd                          1:4.20.3-1                             deb       
+passwd                          1:4.20.4-1                             deb       
 pci.ids                         0.0~2026.10.24-1                       deb       
 pciutils                        1:3.15.0-2                             deb       
 perl                            5.44.0-3                               deb       
@@ -569,7 +569,7 @@ ssl-cert                        1.2.0                                  deb
 sudo                            1.9.17p2-11                            deb       
 systemd                         262.2-1                                deb       
 systemd-sysv                    262.2-1                                deb       
-sysvinit-utils                  3.18-1                                 deb       
+sysvinit-utils                  3.18-2                                 deb       
 tar                             1.35+dfsg-7                            deb       
 tree                            2.3.2-1                                deb       
 tzdata                          2026f-1                                deb       
