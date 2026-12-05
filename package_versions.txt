@@ -152,7 +152,7 @@ hiredis                            1.2.0-8.fc44                                 
 hostname                           3.25-4.fc44                                        rpm       
 htop                               3.4.1-3.fc44                                       rpm       
 hwdata                             0.413-1.fc44                                       rpm       
-hwloc-libs                         2.14.0-1.fc44                                      rpm       
+hwloc-libs                         2.16.0-1.fc44                                      rpm       
 ima-evm-utils-libs                 1.6.2-8.fc44                                       rpm       
 intel-gmmlib                       22.10.2-1.fc44                                     rpm       
 intel-media-driver                 26.1.5-1.fc44                                      rpm       
