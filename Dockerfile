@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/linuxserver/baseimage-fedora:44
+FROM ghcr.io/linuxserver/baseimage-fedora:45
 
 # set version label
 ARG BUILD_DATE
@@ -32,9 +32,9 @@ ENV DISPLAY=:1 \
 RUN \
   echo "**** enable rpmfusion ****" && \
   dnf install -y --nogpgcheck \
-    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-44.noarch.rpm && \
+    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-45.noarch.rpm && \
   dnf install -y --nogpgcheck \
-    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-44.noarch.rpm && \
+    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-45.noarch.rpm && \
   echo "**** install deps ****" && \
   dnf install -y --setopt=install_weak_deps=False --best \
     alsa-lib \
