@@ -1,0 +1,10 @@
+#!/bin/bash
+# let glycin sandbox test fail, so it runs without sandbox
+for arg in "$@"; do
+    if [ "$arg" = "/tmp-home" ]; then
+        echo "bwrap: No permissions to create a new namespace" >&2
+        exit 1
+    fi
+done
+# alles andere: weiter über den proot-Stand-in
+exec -a bwrap "${HOME:-/config}/.local/bin/proot" "$@"

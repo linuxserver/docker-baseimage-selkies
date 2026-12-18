@@ -26,7 +26,8 @@ ENV DISPLAY=:1 \
     QT_QPA_PLATFORMTHEME=gtk3 \
     SHELL=/bin/bash \
     __GL_SYNC_TO_VBLANK=0 \
-    TITLE=Selkies
+    TITLE=Selkies \
+	  GLYCIN_DISABLE_SANDBOX=false
 
 RUN \
   echo "**** enable locales ****" && \
