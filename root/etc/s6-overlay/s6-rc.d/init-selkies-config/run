@@ -354,9 +354,17 @@ elif ! diff -q /proot-apps/pversion "$HOME/.local/bin/pversion" > /dev/null; the
   proot_updated=true
 fi
 # proot doubles as bubblewrap when launched as bwrap
-if [ "$(readlink "$HOME/.local/bin/bwrap" 2>/dev/null)" != "proot" ]; then
-  ln -sfn proot "$HOME/.local/bin/bwrap"
-  proot_updated=true
+if [[ "${NO_BWRAP,,}" == "true" ]]; then
+  if [ "$(readlink "$HOME/.local/bin/bwrap" 2>/dev/null)" = "proot" ]; then
+    rm -f "$HOME/.local/bin/bwrap"
+  fi
+  set_unset GLYCIN_DISABLE_SANDBOX i-know-the-risks
+else
+  if [ "$(readlink "$HOME/.local/bin/bwrap" 2>/dev/null)" != "proot" ]; then
+    ln -sfn proot "$HOME/.local/bin/bwrap"
+    proot_updated=true
+  fi
+  set_unset BWRAP "$HOME/.local/bin/bwrap"
 fi
 rm -f "$HOME/.local/bin/proot-bwrap"
 if ! grep -qsF 'source <(proot-apps completion bash)' "$HOME/.bashrc"; then
@@ -366,11 +374,6 @@ fi
 if [ "$proot_updated" = true ]; then
     chown -R abc:abc "$HOME/.local"
     [ -f "$HOME/.bashrc" ] && chown abc:abc "$HOME/.bashrc"
-fi
-
-# bubblewrap stand in
-if [ -z ${BWRAP+x} ]; then
-  printf "$HOME/.local/bin/bwrap" > /run/s6/container_environment/BWRAP
 fi
 
 # steam shim
