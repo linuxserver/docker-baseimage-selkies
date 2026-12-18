@@ -1,8 +1,0 @@
-#!/usr/bin/with-contenv bash
-if [[ "${GLYCIN_DISABLE_SANDBOX,,}" == "true" ]]; then
-    # for glycin >= 2.2
-    printf '%s' "i-know-the-risks" > /run/s6/container_environment/GLYCIN_DISABLE_SANDBOX
-    # for older versions
-    rm -f "$HOME/.local/bin/bwrap"
-    install -m 755 /defaults/bwrap-noglycin "$HOME/.local/bin/bwrap"
-fi

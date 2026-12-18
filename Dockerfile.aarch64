@@ -25,8 +25,7 @@ ENV DISPLAY=:1 \
     SELKIES_RATE_CONTROL_MODE="crf,cbr" \
     QT_QPA_PLATFORMTHEME=gtk3 \
     SHELL=/bin/bash \
-    TITLE=Selkies \
-	  GLYCIN_DISABLE_SANDBOX=false
+    TITLE=Selkies
 
 RUN \
   echo "**** enable locales ****" && \
