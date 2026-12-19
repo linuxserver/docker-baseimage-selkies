@@ -44,10 +44,10 @@ All base images are built for x86_64 and aarch64 platforms.
 
 | Distro | Current Tag |
 | :----: | --- |
-| Alpine | alpine324 |
+| Alpine | alpine325 |
 | Arch | arch |
 | Debian | debiantrixie |
-| Fedora | fedora44 |
+| Fedora | fedora45 |
 | Kali | kali |
 | Ubuntu | ubunturesolute |
 
