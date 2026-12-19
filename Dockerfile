@@ -4,7 +4,7 @@ FROM ghcr.io/linuxserver/baseimage-fedora:45
 # set version label
 ARG BUILD_DATE
 ARG VERSION
-ARG SELKIES_RELEASE=2.3.0
+ARG SELKIES_RELEASE=2.3.1
 LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DATE}"
 LABEL maintainer="thelamer"
 
