@@ -230,7 +230,7 @@ libbytesize                        2.12-2.fc44                                  
 libcap                             2.78-1.fc44                                        rpm       
 libcap-ng                          0.9.6-1.fc44                                       rpm       
 libcbor                            0.13.0-2.fc44                                      rpm       
-libcdio                            2.3.0-1.fc44                                       rpm       
+libcdio                            2.3.0-2.fc44                                       rpm       
 libcdio-paranoia                   10.2+2.0.2-8.fc44                                  rpm       
 libcloudproviders                  0.4.1-1.fc44                                       rpm       
 libcom_err                         1.47.3-4.fc44                                      rpm       
@@ -326,7 +326,7 @@ libutempter                        1.2.1-20.fc44                                
 libuuid                            2.41.6-1.fc44                                      rpm       
 libva                              2.23.0-3.fc44                                      rpm       
 libva-intel-driver                 2.4.1^20241027gitd30e013-3.fc44                    rpm       
-libva-nvidia-driver                0.0.18-1.fc44                                      rpm       
+libva-nvidia-driver                0.0.19-1.fc44                                      rpm       
 libva-utils                        2.23.0-2.fc44                                      rpm       
 libverto                           0.3.2-12.fc44                                      rpm       
 libvisual                          1:0.4.2-4.fc44                                     rpm       
@@ -519,7 +519,7 @@ sdl2-compat                        2.32.74-1.fc44                               
 sed                                4.9-7.fc44                                         rpm       
 setup                              2.15.0-28.fc44                                     rpm       
 setxkbmap                          1.3.4-7.fc44                                       rpm       
-shadow-utils                       2:4.19.0-7.fc44                                    rpm       
+shadow-utils                       2:4.19.5-1.fc44                                    rpm       
 shared-mime-info                   2.4-3.fc44                                         rpm       
 simdutf                            7.2.1-3.fc44                                       rpm       
 speexdsp                           1.2.1-10.fc44                                      rpm       
