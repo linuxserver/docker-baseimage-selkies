@@ -63,7 +63,7 @@ fribidi                                        1.0.18-1                    alpm
 fuse-common                                    3.18.3-1                    alpm                           
 fuse-overlayfs                                 1.18-1                      alpm                           
 fuse3                                          3.18.3-1                    alpm                           
-gawk                                           5.4.1-1                     alpm                           
+gawk                                           5.4.2-1                     alpm                           
 gcc-libs                                       16.2.1+r23+gd564253eb6c8-1  alpm                           
 gcr-4                                          4.4.1-1                     alpm                           
 gdbm                                           1.26-2                      alpm                           
@@ -99,7 +99,7 @@ harfbuzz                                       15.2.0-1                    alpm
 hicolor-icon-theme                             0.18-1                      alpm                           
 highway                                        1.4.0-1                     alpm                           
 htop                                           3.5.3-1                     alpm                           
-hwdata                                         0.412-1                     alpm                           
+hwdata                                         0.414-1                     alpm                           
 iana-etc                                       20260617-1                  alpm                           
 icu                                            78.3-1                      alpm                           
 intel-gmmlib                                   22.10.2-1                   alpm                           
@@ -119,7 +119,7 @@ kernel.org/pub/linux/libs/security/libcap/cap  v1.2.78                     go-mo
 kernel.org/pub/linux/libs/security/libcap/psx  v1.2.78                     go-module                      
 keyutils                                       1.6.3-4                     alpm                           
 kmod                                           34.4-1                      alpm                           
-krb5                                           1.22.4-1                    alpm                           
+krb5                                           1.22.5-1                    alpm                           
 l-smash                                        2.14.5-4                    alpm                           
 lame                                           4.0-1                       alpm                           
 lcms2                                          2.20-1                      alpm                           
@@ -159,7 +159,7 @@ libdaemon                                      0.14-6                      alpm
 libdatrie                                      0.2.14-1                    alpm                           
 libdecor                                       0.2.5-1                     alpm                           
 libdeflate                                     1.26-1                      alpm                           
-libdisplay-info                                0.3.0-1                     alpm                           
+libdisplay-info                                0.4.0-1                     alpm                           
 libdrm                                         2.4.134-1                   alpm                           
 libedit                                        20260512_3.1-1              alpm                           
 libelf                                         0.197-1                     alpm                           
@@ -194,13 +194,13 @@ libmnl                                         1.0.5-2                     alpm
 libnetfilter_conntrack                         1.1.1-1                     alpm                           
 libnfnetlink                                   1.0.2-2                     alpm                           
 libnftnl                                       1.3.2-1                     alpm                           
-libnghttp2                                     1.71.0-1                    alpm                           
-libnghttp3                                     1.19.0-1                    alpm                           
-libngtcp2                                      1.26.0-2                    alpm                           
+libnghttp2                                     1.72.0-1                    alpm                           
+libnghttp3                                     1.20.0-1                    alpm                           
+libngtcp2                                      1.27.0-1                    alpm                           
 libnl                                          3.12.0-1                    alpm                           
 libnotify                                      0.8.9-1                     alpm                           
 libnsl                                         2.0.1-2                     alpm                           
-libnvme                                        1.16.2-3                    alpm                           
+libnvme                                        1.17-1                      alpm                           
 libobjc                                        16.2.1+r23+gd564253eb6c8-1  alpm                           
 libogg                                         1.3.6-1                     alpm                           
 libp11-kit                                     0.26.6-1                    alpm                           
@@ -275,8 +275,8 @@ libxss                                         1.2.5-1                     alpm
 libxt                                          1.3.1-1                     alpm                           
 libxtst                                        1.2.6-1                     alpm                           
 libxxf86vm                                     1.1.7-1                     alpm                           
-linux-api-headers                              7.3-1                       alpm                           
-llvm-libs                                      23.1.7-3                    alpm                           
+linux-api-headers                              7.4-1                       alpm                           
+llvm-libs                                      23.1.7-4                    alpm                           
 lm_sensors                                     1:3.6.2-1                   alpm                           
 lmdb                                           0.9.35-1                    alpm                           
 lua                                            5.5.1-1                     alpm                           
@@ -284,7 +284,7 @@ lz4                                            1:1.11.1-1                  alpm
 lzo                                            2.10-5                      alpm                           
 md4c                                           0.6.0-2                     alpm                           
 mdadm                                          4.6-2                       alpm                           
-mesa                                           1:26.3.2-1                  alpm                           
+mesa                                           1:26.3.2-2                  alpm                           
 mpdecimal                                      4.0.1-3                     alpm                           
 mpfr                                           4.2.2-1                     alpm                           
 mpg123                                         1.34.1-1                    alpm                           
@@ -320,7 +320,7 @@ pdfio                                          1.6.7-1                     alpm
 perl                                           5.44.0-1                    alpm                           
 perl-error                                     0.17032-1                   alpm                           
 perl-mailtools                                 2.22-3                      alpm                           
-perl-timedate                                  2.39-1                      alpm                           
+perl-timedate                                  2.40-1                      alpm                           
 pinentry                                       1.3.3-1                     alpm                           
 pip                                            26.2.2                      python                         
 pixman                                         0.46.4-1                    alpm                           
@@ -348,8 +348,8 @@ sqlite                                         3.55.0-1                    alpm
 startup-notification                           0.12-9                      alpm                           
 stdlib                                         go1.26.1-X:nodwarf5         go-module                      
 sudo                                           1.9.17.p2-7                 alpm                           
-systemd                                        262.2-1                     alpm                           
-systemd-libs                                   262.2-1                     alpm                           
+systemd                                        262.3-1                     alpm                           
+systemd-libs                                   262.3-1                     alpm                           
 tar                                            1.35-5                      alpm                           
 tinysparql                                     3.12.0-1                    alpm                           
 tpm2-tss                                       4.2.2s-2                    alpm                           
@@ -366,9 +366,9 @@ volume_key                                     0.3.12-12                   alpm
 vte-common                                     0.84.3-1                    alpm                           
 vte3                                           0.84.3-1                    alpm                           
 vulkan-icd-loader                              1.4.370.0-1                 alpm                           
-vulkan-intel                                   1:26.3.2-1                  alpm                           
-vulkan-mesa-implicit-layers                    1:26.3.2-1                  alpm                           
-vulkan-radeon                                  1:26.3.2-1                  alpm                           
+vulkan-intel                                   1:26.3.2-2                  alpm                           
+vulkan-mesa-implicit-layers                    1:26.3.2-2                  alpm                           
+vulkan-radeon                                  1:26.3.2-2                  alpm                           
 vulkan-tools                                   1.4.370.0-1                 alpm                           
 wayland                                        1.26.0-1                    alpm                           
 wget                                           1.25.0-6                    alpm                           
