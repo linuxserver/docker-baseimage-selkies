@@ -46,9 +46,9 @@ dirmngr                         2.4.7-21+deb13u1+b5                   deb
 dmidecode                       3.6-2                                 deb       
 dmsetup                         2:1.02.205-2                          deb       
 dpkg                            1.22.22                               deb       
-exim4-base                      4.98.2-1+deb13u7                      deb       
-exim4-config                    4.98.2-1+deb13u7                      deb       
-exim4-daemon-light              4.98.2-1+deb13u7                      deb       
+exim4-base                      4.98.2-1+deb13u8                      deb       
+exim4-config                    4.98.2-1+deb13u8                      deb       
+exim4-daemon-light              4.98.2-1+deb13u8                      deb       
 exo-utils                       4.20.0-1                              deb       
 file                            1:5.46-5                              deb       
 findutils                       4.10.0-3                              deb       
