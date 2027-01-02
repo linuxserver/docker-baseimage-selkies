@@ -200,7 +200,7 @@ libcbor0.10                     0.10.2-2ubuntu3                       deb
 libcolord2                      1.4.8-3                               deb                        
 libcom-err2                     1.47.2-3ubuntu4                       deb                        
 libcrypt1                       1:4.5.1-1                             deb                        
-libcryptsetup12                 2:2.8.4-1ubuntu4                      deb                        
+libcryptsetup12                 2:2.8.4-1ubuntu4.1                    deb                        
 libcups2t64                     2.4.16-1ubuntu1.6                     deb                        
 libcurl3t64-gnutls              8.18.0-1ubuntu2.9                     deb                        
 libcurl4t64                     8.18.0-1ubuntu2.9                     deb                        
@@ -298,7 +298,7 @@ libjpeg-turbo8                  2.1.5-4ubuntu4                        deb
 libjpeg8                        8c-2ubuntu12                          deb                        
 libjq1                          1.8.1-4ubuntu2.2                      deb                        
 libjson-c5                      0.18+ds-3                             deb                        
-libjxl0.11                      0.11.1-6ubuntu4.4                     deb                        
+libjxl0.11                      0.11.1-6ubuntu4.5                     deb                        
 libk5crypto3                    1.22.1-2ubuntu4.4                     deb                        
 libkeyutils1                    1.6.3-6ubuntu3                        deb                        
 libkmod2                        34.2-2ubuntu2                         deb                        
@@ -407,7 +407,7 @@ libsm6                          2:1.2.6-1build1                       deb
 libsmartcols1                   2.41.3-3ubuntu2.4                     deb                        
 libsndfile1                     1.2.2-4ubuntu0.26.04.2                deb                        
 libspeexdsp1                    1.2.1-3build1                         deb                        
-libsqlite3-0                    3.46.1-9ubuntu0.5                     deb                        
+libsqlite3-0                    3.46.1-9ubuntu0.7                     deb                        
 libss2                          1.47.2-3ubuntu4                       deb                        
 libssh2-1t64                    1.11.1-1ubuntu0.26.04.4               deb                        
 libssl3t64                      3.5.5-1ubuntu3.8                      deb                        
@@ -421,8 +421,8 @@ libthai-data                    0.1.30-1                              deb
 libthai0                        0.1.30-1                              deb                        
 libtiff6                        4.7.0-3ubuntu5.2                      deb                        
 libtinfo6                       6.6+20251231-1                        deb                        
-libtirpc-common                 1.3.7-0.1                             deb                        
-libtirpc3t64                    1.3.7-0.1                             deb                        
+libtirpc-common                 1.3.7-0.1ubuntu0.1                    deb                        
+libtirpc3t64                    1.3.7-0.1ubuntu0.1                    deb                        
 libts0t64                       1.22-1.1build2                        deb                        
 libuchardet0                    0.0.8-2                               deb                        
 libudev1                        259.9-0ubuntu0.1                      deb                        
@@ -612,7 +612,7 @@ shared-mime-info                2.4-5build3                           deb
 software-properties-common      0.120.2                               deb                        
 ssl-cert                        1.1.3ubuntu2                          deb                        
 stdlib                          go1.27.5                              go-module                  
-sudo                            1.9.17p2-1ubuntu3.3                   deb                        
+sudo                            1.9.17p2-1ubuntu3.4                   deb                        
 sudo-common                     1.2ubuntu                             deb                        
 systemd                         259.9-0ubuntu0.1                      deb                        
 systemd-sysv                    259.9-0ubuntu0.1                      deb                        
